@@ -147,7 +147,7 @@ android {
         checkReleaseBuilds = false
     }
 
-#if @(KOTLIN:defined)
+#if @(kotlin.enabled:isRequired) || @(KOTLIN:defined)
     // Kotlin is compiled by AGP itself, which requires Java 11 for the sources it compiles.
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
