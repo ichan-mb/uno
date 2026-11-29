@@ -26,10 +26,6 @@
     <set sdk.minVersion="@(project.android.sdk.minVersion || config.android.sdk.minVersion || '21')" />
     <set sdk.targetVersion="@(project.android.sdk.targetVersion || config.android.sdk.targetVersion || '36')" />
 
-    <!-- Kotlin version used when [Foreign(Language.Kotlin)] is present, or when the
-         KOTLIN define is set. -->
-    <set kotlin.version="@(project.android.kotlinVersion || config.android.kotlinVersion || '1.9.25')" />
-
     <!-- Build properties -->
 
     <declare element="activity.class.declaration" />

@@ -47,7 +47,6 @@ Unreleased
 - Use the shared C++ standard library (`STL=c++_shared`)
 - Draw the app edge-to-edge, as Android 15 and later require, instead of insetting the window by the system bars
 - Require Android platform 21 in the native build (`ndk.platformVersion`) and CMake 3.22
-- Add `android.kotlinVersion` project property for overriding the Kotlin version
 - Upgrade to Gradle 8.2 and JDK17 (#516, #518)
 - Upgrade SDKs (target 34), Gradle plugin and Kotlin (#525)
 
@@ -67,7 +66,7 @@ Unreleased
 ### Foreign code
 - Add `[Foreign(Language.Kotlin)]` for Android
     - Kotlin bodies are emitted as `object` types with `@JvmStatic` methods and reuse the existing JNI plumbing
-    - The Kotlin Gradle plugin and standard library are enabled automatically when Kotlin foreign code is used
+    - Kotlin is compiled by AGP when Kotlin foreign code is used
 - Add `[Foreign(Language.Swift)]` for iOS
     - Swift bodies are emitted as `@objc` classes that are called from the generated Objective-C++ code
     - UXL macros inside Swift bodies are routed through generated Objective-C bridge methods

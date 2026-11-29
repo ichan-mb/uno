@@ -61,19 +61,12 @@ namespace Uno.Compiler.Foreign.Java
                 return result;
             }
 
+            // The Uno array wrappers (com.uno.IntArray, ...) are not imported into Kotlin:
+            // they would hide Kotlin's own IntArray, ByteArray, ... in foreign code, and the
+            // generated signatures name them in full.
             static readonly string[] RuntimeImports =
             {
                 "com.uno.UnoObject",
-                "com.uno.BoolArray",
-                "com.uno.ByteArray",
-                "com.uno.CharArray",
-                "com.uno.DoubleArray",
-                "com.uno.FloatArray",
-                "com.uno.IntArray",
-                "com.uno.LongArray",
-                "com.uno.ObjectArray",
-                "com.uno.ShortArray",
-                "com.uno.StringArray",
             };
 
             string GenJavaClassCode()

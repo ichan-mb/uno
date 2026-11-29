@@ -76,11 +76,13 @@ namespace Uno.Compiler.Foreign.Java
                 }
             }
 
+            // Like Java's (see GenJavaEntrypointMethod), a method returning a Uno object returns
+            // Any?, so it can also return a Java object for an 'object' return type.
             string KotlinReturnSuffix(DataType returnType)
             {
                 return _convert.Type.IsVoid(returnType)
                     ? ""
-                    : ": " + _convert.Type.UnoToKotlinType(returnType, true);
+                    : ": " + _convert.Type.UnoToKotlinType(returnType, true, anyForUnoObject: true);
             }
 
             string KotlinMethodArgs(IParametersEntity f)

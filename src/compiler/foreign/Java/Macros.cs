@@ -150,8 +150,8 @@ namespace Uno.Compiler.Foreign.Java
             // Generate java call to java native method
             var args = (List<string>)callArgs;
             var castedArgs = dialect.IsKotlin()
-                ? args
-                : (IEnumerable<string>)ufunc.Params.Zip(args, (x, y) => x.JavaArgCast + y);
+                ? ufunc.Params.Zip(args, (x, y) => x.KotlinArgConversion(y))
+                : ufunc.Params.Zip(args, (x, y) => x.JavaArgCast + y);
             return ufunc.GenCallToNativeMethod(entrypointName, new List<string>(castedArgs));
         }
     }

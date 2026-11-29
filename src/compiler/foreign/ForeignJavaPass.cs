@@ -71,16 +71,14 @@ namespace Uno.Compiler.Foreign.Java
         }
 
         // Kotlin support is opted in automatically as soon as a method is declared with
-        // [Foreign(Language.Kotlin)]. This wires up the Kotlin Gradle plugin and the
-        // standard library, and flags the build scripts to enable Kotlin compilation.
+        // [Foreign(Language.Kotlin)]. AGP compiles Kotlin itself and brings the Kotlin
+        // standard library, so this only flags the build scripts to set up Kotlin.
         void EnableKotlinBuild()
         {
             if (TopLevelKotlinClasses.Count == 0)
                 return;
 
             Environment.Require("kotlin.enabled", "true");
-            Environment.Require("gradle.dependency.classPath", "org.jetbrains.kotlin:kotlin-gradle-plugin:@(kotlin.version)");
-            Environment.Require("gradle.dependency.implementation", "org.jetbrains.kotlin:kotlin-stdlib:@(kotlin.version)");
         }
 
         void WriteJavaClasses()

@@ -204,7 +204,14 @@ namespace Uno.Compiler.Foreign.Swift
             List<string> callArgs,
             DataType returnType)
         {
-            var file = GetFile(owner);
+            // The bridge is part of the type whose Swift body uses the macro: that type's
+            // source is Objective-C++ and includes its bridge header. The macro's target
+            // (owner) may have no Swift code, or no source file at all (arrays).
+            var file = GetFile(context.DeclaringType);
+
+            if (owner != context.DeclaringType)
+                nameHint = Mangle(owner.FullName) + "_" + nameHint;
+
             var name = file.AllocateBridgeName(nameHint + NameSuffix(parameterTypes));
 
             var signature = new StringBuilder("+ (" + Types.Get(returnType).ObjC + ")" + name);

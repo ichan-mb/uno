@@ -30,12 +30,17 @@ namespace Uno.Compiler.Foreign.Swift
                 Environment.Set("pbxproj.moduleName", _swiftModuleName);
         }
 
+        // As Xcode's c99extidentifier: characters other than letters, digits and '_' become
+        // '_', and so does a leading digit ("2048 Game" -> "_048_Game").
         static string SanitizeModuleName(string name)
         {
             var sb = new StringBuilder(name.Length);
 
             foreach (var c in name)
                 sb.Append(char.IsLetterOrDigit(c) || c == '_' ? c : '_');
+
+            if (sb.Length > 0 && char.IsDigit(sb[0]))
+                sb[0] = '_';
 
             return sb.Length > 0 ? sb.ToString() : "App";
         }
@@ -192,6 +197,10 @@ namespace Uno.Compiler.Foreign.Swift
                     // No include guard: this file is only ever used as the bridging header,
                     // which is compiled as the main file (a guard here only warns).
                     ftw.WriteLine("#import <Foundation/Foundation.h>");
+
+                    // The Uno wrapper protocols (UnoObject, UnoArray) Swift bodies use for
+                    // parameters, also when no type has macro bridges.
+                    ftw.WriteLine("#import <uSwift.h>");
 
                     foreach (var file in _files.Values.Where(x => x.HasBridge).OrderBy(x => x.BridgeHeaderName))
                         ftw.WriteLine("#import \"" + file.BridgeHeaderName + "\"");

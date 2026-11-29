@@ -31,12 +31,14 @@ namespace Uno.Compiler.Foreign.Swift
         readonly DataType _string;
         readonly DataType _objCObject;
         readonly DataType _intPtr;
+        readonly DataType _foreignTypeName;
 
         public SwiftTypeMap(IEssentials essentials, DataType objCObject, DataType intPtr)
         {
             _string = essentials.String;
             _objCObject = objCObject;
             _intPtr = intPtr;
+            _foreignTypeName = essentials.ForeignTypeNameAttribute;
         }
 
         public Info Get(DataType dt)
@@ -86,7 +88,11 @@ namespace Uno.Compiler.Foreign.Swift
                 return true;
             }
 
-            if (dt == _objCObject)
+            // ObjC.Object, and subclasses naming their Objective-C type with
+            // [ForeignTypeName] (e.g. "::UIView*"), are passed as the Objective-C object.
+            // The typed pointer the Objective-C pass passes converts to id implicitly.
+            if (dt == _objCObject ||
+                dt.IsSubclassOf(_objCObject) && dt.TryGetAttributeString(_foreignTypeName) != null)
             {
                 info = new Info("AnyObject?", "id _Nullable");
                 return true;
@@ -153,12 +159,14 @@ namespace Uno.Compiler.Foreign.Swift
             var swiftList = string.Join(", ", swiftParameters);
             var objCList = string.Join(", ", objCParameters);
 
+            // No @escaping: Swift does not allow it on an optional closure, which already
+            // escapes.
             info = dt.ReturnType.IsVoid
                 ? new Info(
-                    "(@escaping (" + swiftList + ") -> Void)?",
+                    "((" + swiftList + ") -> Void)?",
                     "void (^ _Nullable)(" + objCList + ")")
                 : new Info(
-                    "(@escaping (" + swiftList + ") -> " + returnInfo.Swift + ")?",
+                    "((" + swiftList + ") -> " + returnInfo.Swift + ")?",
                     returnInfo.ObjC + " (^ _Nullable)(" + objCList + ")");
 
             return true;

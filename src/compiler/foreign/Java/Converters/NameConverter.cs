@@ -111,13 +111,14 @@ namespace Uno.Compiler.Foreign.Java.Converters
             // Kotlin methods cannot live in the same generated type as Java methods (one
             // would be a .java file, the other a .kt file, but naming the same class). The
             // Kotlin body type is therefore suffixed, and its nested types are mirrored as
-            // nested objects.
+            // nested objects. Like the Java class, it is in a package named after the
+            // namespace, so types with the same name in different namespaces do not collide.
             public string ComForeignKotlinClassName(DataType dt)
             {
                 if (dt.IsNestedType)
                     return ComForeignKotlinClassName(dt.ParentType) + "." + dt.Name + "Kotlin";
 
-                return "com.foreign." + dt.Name + "Kotlin";
+                return ComForeignClassName(dt) + "Kotlin";
             }
 
             public string KotlinObjectName(DataType dt) => dt.Name + "Kotlin";

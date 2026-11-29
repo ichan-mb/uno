@@ -107,12 +107,17 @@ namespace Uno.Compiler.Foreign.Swift
 
             file.AddMethod(GenSwiftMethod(f, body, annotations, usesThis));
 
-            // Replace the Uno body with a call to the generated Swift class.
-            Helpers.ReplaceBody(f, WrapBody(f, foreignBody));
+            // Replace the Uno body with a call to the generated Swift class. Like
+            // ForeignObjCPass, expand the macros the type conversions use (e.g. creating the
+            // Uno wrapper for a [ForeignTypeName] return value).
+            Helpers.ReplaceBody(f, Preprocess(f.Source, WrapBody(f, foreignBody), f, Helpers.GetExternFunctionScopes(f)));
         }
 
         public override void End()
         {
+            if (_files.Count == 0)
+                return;
+
             EnsureSwiftModuleName();
 
             foreach (var file in _files.Values.OrderBy(x => x.BridgeHeaderName))

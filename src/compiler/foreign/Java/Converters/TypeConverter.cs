@@ -206,7 +206,9 @@ namespace Uno.Compiler.Foreign.Java.Converters
             // null, and Kotlin inserts null checks on non-null parameters. Pass
             // nullableReferences: false when the type is used where Kotlin already guarantees
             // non-nullness (for instance in a type macro).
-            public string UnoToKotlinType(DataType dt, bool nullableReferences = false)
+            // anyForUnoObject: use Any for Uno objects, as UnoToJavaType's useObjectForUnoObject
+            // does for return types.
+            public string UnoToKotlinType(DataType dt, bool nullableReferences = false, bool anyForUnoObject = false)
             {
                 if (dt.IsEnum)
                     return UnoToKotlinType(dt.Base, false);
@@ -219,7 +221,7 @@ namespace Uno.Compiler.Foreign.Java.Converters
                 {
                     if (dt.IsSubclassOfOrEqual(_essentials.Delegate))
                         result = _convert.Name.JavaDelegateName((DelegateType)dt, true);
-                    else if (dt == _boxedJavaObject)
+                    else if (dt == _boxedJavaObject || anyForUnoObject)
                         result = "Any";
                     else
                         result = "UnoObject";
