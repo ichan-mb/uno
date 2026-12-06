@@ -86,8 +86,11 @@ namespace Uno.Net.Http
 
         internal void CompleteRequest()
         {
-            _httpMessageHandler.CompleteRequest(this);
+            var handler = _httpMessageHandler;
+            if (handler == null)
+                return;
             _httpMessageHandler = null;
+            handler.CompleteRequest(this);
         }
 
         public string Method { get { return _method; } }
@@ -150,8 +153,15 @@ namespace Uno.Net.Http
                 if(_arg.IsComplete())
                     return;
                 _arg.State = _state;
-                _action(_arg);
-                _arg.CompleteRequest();
+                try
+                {
+                    if (_action != null)
+                        _action(_arg);
+                }
+                finally
+                {
+                    _arg.CompleteRequest();
+                }
             }
         }
 
@@ -175,8 +185,15 @@ namespace Uno.Net.Http
                 if(_arg0.IsComplete())
                     return;
                 _arg0.State = _state;
-                _action(_arg0, _arg1);
-                _arg0.CompleteRequest();
+                try
+                {
+                    if (_action != null)
+                        _action(_arg0, _arg1);
+                }
+                finally
+                {
+                    _arg0.CompleteRequest();
+                }
             }
         }
 
@@ -217,29 +234,25 @@ namespace Uno.Net.Http
         internal void OnAborted()
         {
             Action<HttpMessageHandlerRequest> handler = Aborted;
-            if (handler != null)
-                _dispatcher.Invoke(new DispatchClosure(HttpRequestState.Aborted, handler, this).Run);
+            _dispatcher.Invoke(new DispatchClosure(HttpRequestState.Aborted, handler, this).Run);
         }
 
         internal void OnError(string platformspesificErrorMessage)
         {
             Action<HttpMessageHandlerRequest, string> handler = Error;
-            if (handler != null)
-                _dispatcher.Invoke(new DispatchClosure<string>(HttpRequestState.Errored, handler, this, platformspesificErrorMessage).Run);
+            _dispatcher.Invoke(new DispatchClosure<string>(HttpRequestState.Errored, handler, this, platformspesificErrorMessage).Run);
         }
 
         internal void OnTimeout()
         {
             Action<HttpMessageHandlerRequest> handler = Timeout;
-            if (handler != null)
-                _dispatcher.Invoke(new DispatchClosure(HttpRequestState.TimedOut, handler, this).Run);
+            _dispatcher.Invoke(new DispatchClosure(HttpRequestState.TimedOut, handler, this).Run);
         }
 
         internal void OnDone()
         {
             Action<HttpMessageHandlerRequest> handler = Done;
-            if (handler != null)
-                _dispatcher.Invoke(new DispatchClosure(HttpRequestState.Done, handler, this).Run);
+            _dispatcher.Invoke(new DispatchClosure(HttpRequestState.Done, handler, this).Run);
         }
 
         internal void OnHeadersReceived()
@@ -248,7 +261,8 @@ namespace Uno.Net.Http
         }
         private void FireSetHeadersReceived()
         {
-            State = HttpRequestState.HeadersReceived;
+            if (!IsComplete())
+                State = HttpRequestState.HeadersReceived;
         }
 
         internal void OnProgress(int current, int total, bool hasTotal)
