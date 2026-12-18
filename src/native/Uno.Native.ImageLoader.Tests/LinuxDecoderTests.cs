@@ -61,6 +61,18 @@ namespace Uno.Native.ImageLoader.Tests
         }
 
         [Test]
+        public void JpegDecodesToRgb()
+        {
+            JpegFixtures.AssertRedOverBlue(Decode(JpegFixtures.RedOverBlue));
+        }
+
+        [Test]
+        public void GreyJpegIsLuminance()
+        {
+            JpegFixtures.AssertGrey(Decode(JpegFixtures.Grey));
+        }
+
+        [Test]
         public void InvalidDataThrows()
         {
             Assert.Throws<ImageDecodeException>(() => LinuxDecoder.Decode(new byte[] { 1, 2, 3, 4, 5, 6, 7, 8, 9 }));

@@ -119,11 +119,13 @@ namespace Uno.Native.ImageLoader.Tests
         [Test]
         public void JpegDecodesToRgb()
         {
-            var jpeg = Convert.FromBase64String(
-                "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=");
-            var img = ImageDecoder.Decode(jpeg);
-            Assert.AreEqual(1, img.Width);
-            Assert.AreEqual(1, img.Height);
+            JpegFixtures.AssertRedOverBlue(ImageDecoder.Decode(JpegFixtures.RedOverBlue));
+        }
+
+        [Test]
+        public void GreyJpegIsLuminance()
+        {
+            JpegFixtures.AssertGrey(ImageDecoder.Decode(JpegFixtures.Grey));
         }
 
         [Test]

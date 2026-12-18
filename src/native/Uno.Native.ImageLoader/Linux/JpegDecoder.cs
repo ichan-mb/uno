@@ -7,7 +7,7 @@ namespace Uno.Native.ImageLoader.Linux
     {
         const int PixelFormatRgb = 0;
         const int PixelFormatGray = 6;
-        const int ColorspaceGray = 3;
+        const int ColorspaceGray = 2;
 
         delegate IntPtr InitDecompress();
         delegate int DecompressHeader(IntPtr handle, byte* buffer, nuint size, out int width, out int height, out int subsampling, out int colorspace);
