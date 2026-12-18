@@ -9,6 +9,8 @@
     "cpp/CppTexture.uno:source",
     "dotnet/DotNetFontFace.uno:source",
     "dotnet/DotNetTexture.uno:source",
+    "dotnet/ImageLoader.uno:source",
+    "dotnet/ImageLoader.uxl:extensions",
     "dotnet/Uno.Native.stuff:stuff",
     "dotnet/Uno.Native.uno:source",
     "dotnet/Uno.Native.uxl:extensions",

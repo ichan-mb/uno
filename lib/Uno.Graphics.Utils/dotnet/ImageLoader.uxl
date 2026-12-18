@@ -1,0 +1,7 @@
+<extensions backend="cil">
+
+    <template name="Uno.Native.ImageLoader">
+        <require assembly="@(config.imageLoader:path)/Uno.Native.ImageLoader.dll" />
+    </template>
+
+</extensions>

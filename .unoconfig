@@ -1,6 +1,7 @@
 // Core config
 appLoader.console: bin/console
 appLoader.windows: bin/win
+imageLoader: bin/native
 
 if WIN32 {
     appLoader.assembly: bin/win/uno-app.dll

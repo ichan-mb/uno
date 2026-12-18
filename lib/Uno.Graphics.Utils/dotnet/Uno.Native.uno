@@ -56,25 +56,6 @@ namespace Uno.Native.Textures
 {
     [extern(CIL) DotNetType]
     [extern(CIL) Require("template", "Uno.Native")]
-    extern(DOTNET) enum TextureFileFormat
-    {
-        Unknown,
-        Png,
-        Jpeg,
-        Ktx,
-    }
-
-    [extern(CIL) DotNetType]
-    [extern(CIL) Require("template", "Uno.Native")]
-    extern(DOTNET) enum TextureType
-    {
-        Texture2D,
-        Texture3D,
-        TextureCube,
-    }
-
-    [extern(CIL) DotNetType]
-    [extern(CIL) Require("template", "Uno.Native")]
     extern(DOTNET) enum PixelFormat
     {
         Unspecified = 0,
@@ -177,32 +158,5 @@ namespace Uno.Native.Textures
 
         D_16_UNorm = 503,
         R_16_UNorm = 504
-    }
-
-    [extern(CIL) DotNetType]
-    [extern(CIL) Require("template", "Uno.Native")]
-    extern(DOTNET) class Texture : NativeObject
-    {
-        public extern int Width { get; }
-        public extern int Height { get; }
-        public extern int Depth { get; }
-        public extern int FaceCount { get; }
-        public extern int MipCount { get; }
-
-        public extern TextureFileFormat FileFormat { get; }
-        public extern TextureType TextureType { get; }
-        public extern PixelFormat PixelFormat { get; }
-
-        public extern string Filename { get; }
-
-        public extern Texture(string filename);
-        public extern Texture(string filename, byte[] bytes);
-        public extern Texture(string filename, Uno.IO.Stream stream);
-
-        public extern void Convert2DToCube();
-        // public extern void ConvertCubeTo2D(TextureCube2DMode mode);
-        public extern byte[] ReadData(int faceIndex = 0, int mipIndex = 0);
-        public extern void SaveAsPng(string dstFilename, int faceIndex = 0, int mipIndex = 0);
-        public extern void Compress(string dstFilename, PixelFormat format, bool generateMipMaps = true);
     }
 }
