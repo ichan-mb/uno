@@ -57,7 +57,7 @@ namespace Uno.Graphics.Utils.DotNet
 
         public static textureCube LoadCube(string filename, byte[] data)
         {
-            throw new NotImplementedException();
+            throw new Exception("Cube textures are not supported by the .NET image loader");
         }
     }
 }
